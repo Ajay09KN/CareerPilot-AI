@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Theme tokens (space separated RGB so Tailwind alpha utilities work) */
+/* Light theme is the default :root, dark theme is applied via .dark   */
+/* ------------------------------------------------------------------ */
+:root {
+  --bg: 247 245 255; /* #F7F5FF */
+  --surface: 255 255 255; /* #FFFFFF */
+  --surface-2: 241 237 252; /* #F1EDFC */
+  --primary: 124 58 237; /* #7C3AED */
+  --primary-strong: 109 40 217; /* #6D28D9 */
+  --accent: 8 145 178; /* #0891B2 - cyan, darkened for contrast on light */
+  --text: 27 16 51; /* #1B1033 */
+  --muted: 100 90 128; /* #645A80 */
+  --line: 221 214 243; /* #DDD6F3 */
+  --success: 5 150 105;
+  --warning: 217 119 6;
+  --danger: 220 38 38;
+  --shadow: 76 29 149;
+}
+
+.dark {
+  --bg: 15 10 31; /* #0F0A1F */
+  --surface: 36 21 63; /* #24153F */
+  --surface-2: 47 29 82; /* #2F1D52 */
+  --primary: 139 92 246; /* #8B5CF6 */
+  --primary-strong: 124 58 237; /* #7C3AED */
+  --accent: 34 211 238; /* #22D3EE */
+  --text: 245 243 255; /* #F5F3FF */
+  --muted: 176 166 204; /* #B0A6CC */
+  --line: 70 48 112; /* #463070 */
+  --success: 52 211 153;
+  --warning: 251 191 36;
+  --danger: 248 113 113;
+  --shadow: 0 0 0;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    background: rgb(var(--primary) / 0.35);
+  }
+  /* Clear focus indicator for keyboard users */
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--primary) / 0.5) transparent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-soft;
+  }
+  .card-glass {
+    @apply rounded-2xl border border-line/70 bg-surface/70 shadow-soft backdrop-blur-xl;
+  }
+  .btn {
+    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-brand-gradient text-white shadow-glow hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-surface-2 text-ink hover:border-primary/60 hover:bg-primary/10;
+  }
+  .btn-ghost {
+    @apply btn text-muted hover:bg-primary/10 hover:text-ink;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:brightness-110;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface-2/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface-2 px-2.5 py-0.5 text-xs font-medium text-muted;
+  }
+  .gradient-text {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+  .skeleton {
+    @apply rounded-xl;
+    background: linear-gradient(90deg, rgb(var(--surface-2)) 25%, rgb(var(--line) / 0.6) 37%, rgb(var(--surface-2)) 63%);
+    background-size: 400px 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+  .prose-chat p { @apply mb-2 last:mb-0; }
+  .prose-chat ul { @apply mb-2 list-disc pl-5; }
+  .prose-chat ol { @apply mb-2 list-decimal pl-5; }
+  .prose-chat code { @apply rounded bg-surface-2 px-1 py-0.5 text-[0.85em]; }
+  .prose-chat pre { @apply mb-2 overflow-x-auto rounded-xl bg-surface-2 p-3 text-xs; }
+  .prose-chat a { @apply text-accent underline; }
+  .prose-chat h1, .prose-chat h2, .prose-chat h3 { @apply mb-1 mt-2 text-base font-semibold; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

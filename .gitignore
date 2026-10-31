@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# environment files (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# build output
+dist/
+build/
+coverage/
+
+# logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# editors
+.vscode/
+.idea/
+
+# uploads (resumes are processed in memory and never written to disk, but just in case)
+uploads/
