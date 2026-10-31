@@ -30,10 +30,28 @@ export async function postJson(url, { headers, body, timeoutMs }) {
   }
 
   if (!res.ok) {
-    // Drain body but do not forward or log it.
-    await res.text().catch(() => '');
+    const responseText = await res.text().catch(() => '');
+
+    let providerMessage = '';
+
+    try {
+      const parsed = JSON.parse(responseText);
+      providerMessage = parsed?.error?.message || '';
+    } catch {
+      // The provider did not return a JSON error.
+    }
+
+    // Log diagnostic details, never the API key or request payload.
+    console.error(
+      `[ai] Provider request failed: HTTP ${res.status}` +
+      (providerMessage
+        ? ` - ${providerMessage.slice(0, 500)}`
+        : ''),
+    );
+
     throw aiErrorFromStatus(res.status);
   }
+  
   try {
     return await res.json();
   } catch {

@@ -3,6 +3,7 @@ import { createAnthropicProvider } from './providers/anthropic.js';
 import { createOpenAIProvider } from './providers/openai.js';
 import { aiInvalidOutput, aiNotConfigured, AIError } from './errors.js';
 import { extractJson, summarizeIssues } from './json.js';
+import { createGeminiProvider } from './providers/gemini.js';
 
 /**
  * Provider-agnostic AI facade.
@@ -35,6 +36,8 @@ function buildProvider() {
       return createAnthropicProvider({ apiKey, model, baseUrl, timeoutMs });
     case 'openai':
       return createOpenAIProvider({ apiKey, model, baseUrl, timeoutMs, jsonMode });
+    case 'gemini':
+      return createGeminiProvider({ apiKey, model, baseUrl, timeoutMs});
     default:
       throw new AIError(`Unknown AI_PROVIDER "${provider}". Supported: anthropic, openai.`, {
         status: 503,
