@@ -21,15 +21,20 @@ export function Logo({ variant = 'full', className = 'h-9', to, title = 'CareerP
 
   const svg =
     variant === 'icon' ? (
-      <svg viewBox="0 0 64 64" className={className} role="img" aria-label={title}>
-        {gradient}
-        <rect width="64" height="64" rx="16" fill="#0F0A1F" />
-        <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke={`url(#g${id})`} strokeOpacity=".55" strokeWidth="2" />
-        <path d="M45.6 40.6A15.5 15.5 0 1 1 37 23.4" fill="none" stroke={`url(#g${id})`} strokeWidth="5.2" strokeLinecap="round" />
-        <g transform="translate(43.5 21.5) rotate(45) scale(1.22) translate(-12 -12)">
-          <path d={PLANE_PATH} fill={`url(#g${id})`} />
-        </g>
-      </svg>
+      // <svg viewBox="0 0 64 64" className={`${className} relative top-[4px]`} role="img" aria-label={title}>
+      //   {gradient}
+      //   <rect width="64" height="64" rx="16" fill="#0F0A1F" />
+      //   <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke={`url(#g${id})`} strokeOpacity=".55" strokeWidth="2" />
+      //   <path d="M45.6 40.6A15.5 15.5 0 1 1 37 23.4" fill="none" stroke={`url(#g${id})`} strokeWidth="5.2" strokeLinecap="round" />
+      //   <g transform="translate(43.5 21.5) rotate(45) scale(1.22) translate(-12 -12)">
+      //     <path d={PLANE_PATH} fill={`url(#g${id})`} />
+      //   </g>
+      // </svg>
+      <img
+        src="/careerPilotLogo.png"
+        className={`${className} relative top-[4px] drop-shadow-[0_0_6px_rgba(34,211,238,0.30)]`}
+        alt={title}
+      />
     ) : (
       <svg viewBox={WORDMARK.viewBox} className={className} role="img" aria-label={title}>
         {gradient}
